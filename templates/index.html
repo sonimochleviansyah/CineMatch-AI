@@ -1,0 +1,617 @@
+```html id="4h2r9k"
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMatch AI</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- LOADING -->
+
+    <div id="loading-screen">
+
+        <div class="loader"></div>
+
+        <h2 class="loading-text">
+            🤖 AI is generating recommendations...
+        </h2>
+
+    </div>
+
+    <!-- PARTICLES -->
+
+    <div id="particles-js"></div>
+
+    <!-- CURSOR -->
+
+    <div class="cursor-glow"></div>
+
+    <!-- WAVES -->
+
+    <div class="wave"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+
+                🎬 CineMatch AI
+
+            </a>
+
+            <div class="navbar-nav ms-auto">
+
+                <a class="nav-link" href="#movies">
+
+                    Movies
+
+                </a>
+
+                <a class="nav-link" href="#trending">
+
+                    Trending
+
+                </a>
+
+                <a class="nav-link" href="#footer">
+
+                    About
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN -->
+
+    <div class="container py-5">
+
+        <!-- TITLE -->
+
+        <h1 class="text-center title mb-5">
+
+            🎬 CineMatch AI
+
+        </h1>
+
+        <!-- HERO -->
+
+        <div class="hero-section mb-5">
+
+            <!-- VIDEO -->
+
+            <video autoplay muted loop playsinline class="hero-video">
+
+                <source src="https://cdn.coverr.co/videos/coverr-man-watching-a-movie-1564844831916?download=1080p"
+                    type="video/mp4">
+
+            </video>
+
+            <!-- CONTENT -->
+
+            <div class="hero-overlay">
+
+                <h1 class="hero-title">
+
+                    Unlimited Movie Recommendations
+
+                </h1>
+
+                <p class="hero-text">
+
+                    Discover the best movies powered by AI and K-Nearest Neighbors.
+
+                </p>
+
+                <a href="#movies" class="btn btn-danger hero-btn">
+
+                    🎬 Explore Movies
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats-section">
+
+            <div class="stat-card">
+
+                <h1>100K+</h1>
+
+                <p>Movie Ratings</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h1>943</h1>
+
+                <p>Users</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h1>1664</h1>
+
+                <p>Movies</p>
+
+            </div>
+
+        </div>
+
+        <!-- TRENDING -->
+
+        <h2 class="section-title" id="trending">
+
+            🔥 Trending Movies
+
+        </h2>
+
+        <div class="trending-container mb-5">
+
+            {% for trend in trending %}
+
+            <div class="trending-card">
+
+                <img src="{{ trend.poster }}" class="trending-poster">
+
+                <p class="trending-title">
+
+                    {{ trend.title }}
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="search-box mb-5">
+
+            <form method="POST" action="/">
+
+                <div class="input-group">
+
+                    <input type="text" name="movie" class="form-control search-input"
+                        placeholder="Cari film favorit kamu...">
+
+                    <button class="btn btn-danger search-btn">
+
+                        🔍 Generate
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- MOVIES -->
+
+        <div class="row" id="movies">
+
+            {% for movie in movies %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="movie-card text-center" data-bs-toggle="modal" data-bs-target="#movieModal" onclick="showMovieDetail(
+                    '{{ movie.title }}',
+                    '{{ movie.poster }}',
+                    '{{ movie.match }}'
+                )">
+
+                    <!-- POSTER -->
+
+                    <img src="{{ movie.poster }}" class="movie-poster">
+
+                    <!-- TITLE -->
+
+                    <h4 class="movie-title mt-3">
+
+                        {{ movie.title }}
+
+                    </h4>
+
+                    <!-- MATCH -->
+
+                    <p class="match-score">
+
+                        ⭐ {{ movie.match }}% Match
+
+                    </p>
+
+                    <!-- BUTTON -->
+
+                    <a href="{{ movie.trailer }}" target="_blank" class="btn btn-danger mt-3 watch-btn">
+
+                        ▶ Watch Trailer
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- FLOW -->
+
+        <section class="flow-section">
+
+            <h1>
+
+                How CineMatch AI Works
+
+            </h1>
+
+            <div class="flow-container">
+
+                <div class="flow-box">
+                    Dataset
+                </div>
+
+                <div class="flow-box">
+                    User Similarity
+                </div>
+
+                <div class="flow-box">
+                    KNN Algorithm
+                </div>
+
+                <div class="flow-box">
+                    Recommendation
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- MODAL -->
+
+    <div class="modal fade" id="movieModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content custom-modal">
+
+                <div class="modal-body text-center">
+
+                    <img id="modalPoster" class="modal-poster mb-3">
+
+                    <h2 id="modalTitle" class="text-white"></h2>
+
+                    <p id="modalMatch" class="match-score"></p>
+
+                    <a id="modalTrailer" target="_blank" class="btn btn-danger mt-3">
+
+                        ▶ Watch Trailer
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHATBOT BUTTON -->
+
+    <div class="chatbot-btn" onclick="toggleChatbot()">
+
+        🤖
+
+    </div>
+
+    <!-- CHATBOT -->
+
+    <div class="chatbot-box" id="chatbotBox">
+
+        <div class="chatbot-header">
+
+            CineMatch AI Assistant
+
+        </div>
+
+        <div class="chatbot-body" id="chatMessages">
+
+            <div class="bot-message">
+
+                👋 Halo! Saya CineMatch AI.
+
+            </div>
+
+            <div class="bot-message">
+
+                🎬 Tanya rekomendasi film apa saja!
+
+            </div>
+
+        </div>
+
+        <!-- INPUT -->
+
+        <div class="chat-input-area">
+
+            <input type="text" id="userInput" placeholder="Tanya film...">
+
+            <button onclick="sendMessage()">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer" id="footer">
+
+        <h4>
+
+            🎬 CineMatch AI
+
+        </h4>
+
+        <p>
+
+            AI Movie Recommendation System using KNN
+
+        </p>
+
+        <p>
+
+            Developed by Soni Moch Leviansyah
+
+        </p>
+
+    </footer>
+
+    <!-- BOOTSTRAP -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PARTICLES -->
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+
+        particlesJS("particles-js", {
+
+            particles: {
+
+                number: {
+                    value: 80
+                },
+
+                color: {
+                    value: "#ff4b5c"
+                },
+
+                shape: {
+                    type: "circle"
+                },
+
+                opacity: {
+                    value: 0.5
+                },
+
+                size: {
+                    value: 3
+                },
+
+                move: {
+                    enable: true,
+                    speed: 2
+                }
+            }
+        });
+
+    </script>
+
+    <!-- LOADER -->
+
+    <script>
+
+        window.addEventListener("load", function () {
+
+            const loadingScreen =
+                document.getElementById("loading-screen");
+
+            setTimeout(() => {
+
+                loadingScreen.style.opacity = "0";
+
+                setTimeout(() => {
+
+                    loadingScreen.style.display = "none";
+
+                }, 500);
+
+            }, 1500);
+
+        });
+
+    </script>
+
+    <!-- CURSOR -->
+
+    <script>
+
+        const cursorGlow =
+            document.querySelector(".cursor-glow");
+
+        document.addEventListener("mousemove", (e) => {
+
+            cursorGlow.style.left = e.clientX + "px";
+
+            cursorGlow.style.top = e.clientY + "px";
+
+        });
+
+    </script>
+
+    <!-- MODAL -->
+
+    <script>
+
+        function showMovieDetail(title, poster, match) {
+
+            document.getElementById("modalTitle").innerText = title;
+
+            document.getElementById("modalPoster").src = poster;
+
+            document.getElementById("modalMatch").innerText =
+                "⭐ " + match + "% Match";
+
+            document.getElementById("modalTrailer").href =
+                "https://www.youtube.com/results?search_query=" +
+                title +
+                "+official+trailer";
+        }
+
+    </script>
+
+    <!-- CHATBOT -->
+
+    <script>
+
+        function toggleChatbot() {
+
+            const chatbot =
+                document.getElementById("chatbotBox");
+
+            chatbot.classList.toggle("show-chatbot");
+        }
+
+    </script>
+
+    <!-- CHAT AI -->
+
+    <script>
+
+        function sendMessage() {
+
+            const input =
+                document.getElementById("userInput");
+
+            const chat =
+                document.getElementById("chatMessages");
+
+            const userText =
+                input.value;
+
+            if (userText.trim() === "") return;
+
+            chat.innerHTML += `
+
+        <div class="user-message">
+
+            ${userText}
+
+        </div>
+
+    `;
+
+            let response =
+                "🎬 Coba tonton Interstellar!";
+
+            const text =
+                userText.toLowerCase();
+
+            if (text.includes("action")) {
+
+                response =
+                    "🔥 Saya rekomendasikan John Wick dan The Dark Knight.";
+            }
+
+            else if (text.includes("horror")) {
+
+                response =
+                    "👻 Coba tonton The Conjuring atau Insidious.";
+            }
+
+            else if (text.includes("romance")) {
+
+                response =
+                    "❤️ Titanic dan La La Land cocok untuk kamu.";
+            }
+
+            else if (text.includes("anime")) {
+
+                response =
+                    "🌸 Attack on Titan dan Your Name wajib ditonton!";
+            }
+
+            else if (text.includes("comedy")) {
+
+                response =
+                    "😂 Coba tonton Mr. Bean dan The Mask.";
+            }
+
+            setTimeout(() => {
+
+                chat.innerHTML += `
+
+            <div class="bot-message">
+
+                ${response}
+
+            </div>
+
+        `;
+
+                chat.scrollTop =
+                    chat.scrollHeight;
+
+            }, 700);
+
+            input.value = "";
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
