@@ -137,7 +137,7 @@ Interactive chatbot assistant for movie suggestions.
 Developed by:
 
 **Soni Moch Leviansyah**
-Teknik Informatika 🚀
+
 
 ---
 
